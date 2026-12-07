@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاكاة تعليمية</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#fff;
+ font-family:Arial,sans-serif;
+ display:flex;justify-content:center;
+ min-height:100vh;
+}
+.page{
+ width:100%;max-width:390px;
+ padding:25px 35px;text-align:center;
+}
+.notice{
+ background:#fff3cd;color:#755600;
+ padding:9px;font-size:12px;
+ margin-bottom:35px;border-radius:5px;
+}
+.logo{
+ font-family:cursive;font-size:43px;
+ margin:35px 0;
+}
+input{
+ width:100%;height:46px;
+ padding:12px;margin:4px 0;
+ border:1px solid #dbdbdb;
+ border-radius:4px;background:#fafafa;
+}
+button{
+ width:100%;height:42px;
+ background:#4a9cf5;color:white;
+ border:0;border-radius:7px;
+ font-weight:bold;margin-top:12px;
+}
+.forgot{font-size:13px;margin:22px}
+.result{color:#16834a;font-size:14px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="notice">محاكاة تعليمية للأمن السيبراني</div>
+<div class="logo">Instagram</div>
+<h3>اختبار تسجيل الدخول</h3>
+
+<input id="username" placeholder="اسم المستخدم التجريبي">
+<input id="password" type="password"
+placeholder="كلمة مرور وهمية للاختبار">
+
+<button onclick="test()">اختبار الدخول</button>
+
+<div class="forgot">نسيت كلمة المرور؟</div>
+<div class="result" id="result"></div>
+</div>
+
+<script>
+function test(){
+ const name=document.getElementById("username").value.trim();
+ const pass=document.getElementById("password").value;
+
+ if(!name || !pass){
+  document.getElementById("result").textContent=
+  "أدخل بيانات اختبار وهمية في الخانتين";
+  return;
+ }
+
+ const history=JSON.parse(
+ localStorage.getItem("test_history")||"[]"
+ );
+
+ history.push({
+ username:name,
+ passwordEntered:true,
+ time:new Date().toLocaleString()
+ });
+
+ localStorage.setItem("test_history",JSON.stringify(history));
+
+ document.getElementById("result").textContent=
+ "نجح الاختبار. لم يتم حفظ كلمة المرور أو إرسالها.";
+
+ document.getElementById("password").value="";
+}
+</script>
+</body>
+</html>
