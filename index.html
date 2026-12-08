@@ -4,88 +4,167 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>محاكاة تعليمية</title>
+<title>محاكاة توعوية</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#fff;
- font-family:Arial,sans-serif;
- display:flex;justify-content:center;
- min-height:100vh;
+* {
+  box-sizing: border-box;
 }
-.page{
- width:100%;max-width:390px;
- padding:25px 35px;text-align:center;
+
+body {
+  margin: 0;
+  background: #fafafa;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
 }
-.notice{
- background:#fff3cd;color:#755600;
- padding:9px;font-size:12px;
- margin-bottom:35px;border-radius:5px;
+
+.card {
+  width: 350px;
+  padding: 30px;
+  background: white;
+  border: 1px solid #ddd;
+  text-align: center;
 }
-.logo{
- font-family:cursive;font-size:43px;
- margin:35px 0;
+
+.logo {
+  font-size: 38px;
+  margin: 15px 0 25px;
+  font-weight: bold;
 }
-input{
- width:100%;height:46px;
- padding:12px;margin:4px 0;
- border:1px solid #dbdbdb;
- border-radius:4px;background:#fafafa;
+
+.notice {
+  background: #fff3cd;
+  color: #795500;
+  padding: 10px;
+  font-size: 13px;
+  margin-bottom: 18px;
 }
-button{
- width:100%;height:42px;
- background:#4a9cf5;color:white;
- border:0;border-radius:7px;
- font-weight:bold;margin-top:12px;
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 6px 0;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  border-radius: 4px;
 }
-.forgot{font-size:13px;margin:22px}
-.result{color:#16834a;font-size:14px;margin-top:20px}
+
+.password {
+  position: relative;
+}
+
+.password input {
+  padding-left: 55px;
+}
+
+.eye {
+  position: absolute;
+  left: 10px;
+  top: 17px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+button {
+  width: 100%;
+  padding: 11px;
+  margin-top: 12px;
+  background: #3897f0;
+  color: white;
+  border: 0;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+a {
+  display: block;
+  margin-top: 20px;
+  color: #385185;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.result {
+  margin-top: 20px;
+  color: #16803c;
+}
 </style>
 </head>
+
 <body>
-<div class="page">
-<div class="notice">محاكاة تعليمية للأمن السيبراني</div>
-<div class="logo">Instagram</div>
-<h3>اختبار تسجيل الدخول</h3>
 
-<input id="username" placeholder="اسم المستخدم التجريبي">
-<input id="password" type="password"
-placeholder="كلمة مرور وهمية للاختبار">
+<div class="card">
 
-<button onclick="test()">اختبار الدخول</button>
+  <div class="logo">Instagram</div>
 
-<div class="forgot">نسيت كلمة المرور؟</div>
-<div class="result" id="result"></div>
+  <div class="notice">
+    محاكاة تعليمية آمنة — لا تدخل بيانات حقيقية
+  </div>
+
+  <input
+    id="username"
+    type="text"
+    placeholder="اسم المستخدم "
+  >
+
+  <div class="password">
+    <input
+      id="password"
+      type="password"
+      placeholder="كلمة مرور تجريبية"
+    >
+
+    <span class="eye" onclick="togglePassword()">
+      إظهار
+    </span>
+  </div>
+
+  <button onclick="testPage()">
+    تسجيل الدخول
+  </button>
+
+  <a href="#" onclick="forgotPassword(event)">
+    هل نسيت كلمة المرور؟
+  </a>
+
+  <p class="result" id="result"></p>
+
 </div>
 
 <script>
-function test(){
- const name=document.getElementById("username").value.trim();
- const pass=document.getElementById("password").value;
 
- if(!name || !pass){
-  document.getElementById("result").textContent=
-  "أدخل بيانات اختبار وهمية في الخانتين";
-  return;
- }
+function togglePassword() {
+  const p = document.getElementById("password");
+  const eye = document.querySelector(".eye");
 
- const history=JSON.parse(
- localStorage.getItem("test_history")||"[]"
- );
-
- history.push({
- username:name,
- passwordEntered:true,
- time:new Date().toLocaleString()
- });
-
- localStorage.setItem("test_history",JSON.stringify(history));
-
- document.getElementById("result").textContent=
- "نجح الاختبار. لم يتم حفظ كلمة المرور أو إرسالها.";
-
- document.getElementById("password").value="";
+  if (p.type === "password") {
+    p.type = "text";
+    eye.textContent = "إخفاء";
+  } else {
+    p.type = "password";
+    eye.textContent = "إظهار";
+  }
 }
+
+function testPage() {
+  document.getElementById("result").textContent =
+    "نجح الاختبار! .";
+
+  document.getElementById("password").value = "";
+}
+
+function forgotPassword(event) {
+  event.preventDefault();
+
+  document.getElementById("result").textContent =
+    "هذه خاصية توضيحية لاستعادة كلمة المرور.";
+}
+
 </script>
+
 </body>
 </html>
